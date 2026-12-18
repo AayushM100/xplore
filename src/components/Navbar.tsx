@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { Search, Shuffle, Menu, X } from 'lucide-react'
 import { Logo } from './Logo'
 import { ThemeToggle } from './ThemeToggle'
-import { Search, Menu, X } from 'lucide-react'
+import { TERMS } from '../data/terms'
 
 const NAV_LINKS = [
   { to: '/', label: 'terms' },
@@ -12,8 +13,18 @@ const NAV_LINKS = [
   { to: '/lists', label: 'lists' },
 ]
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenSearch: () => void
+}
+
+export function Navbar({ onOpenSearch }: NavbarProps) {
+  const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const openRandomTerm = () => {
+    const slug = TERMS[Math.floor(Math.random() * TERMS.length)]?.slug
+    if (slug) navigate(`/term/${slug}`)
+  }
 
   return (
     <nav className="navbar" aria-label="Main navigation">
@@ -51,8 +62,21 @@ export function Navbar() {
         </div>
 
         <div className="nav-actions">
-          <button type="button" className="btn-search" aria-label="Open search (Cmd+K)">
-            <Search size={18} />
+          <button
+            type="button"
+            className="btn btn--pink btn-random"
+            onClick={openRandomTerm}
+          >
+            <Shuffle size={16} aria-hidden="true" />
+            <span className="btn-random-label">Random term</span>
+          </button>
+          <button
+            type="button"
+            className="btn-search"
+            aria-label="Open search (Cmd+K)"
+            onClick={onOpenSearch}
+          >
+            <Search size={18} aria-hidden="true" />
             <span className="nav-shortcut" aria-hidden="true">
               <kbd>⌘</kbd>
               <kbd>K</kbd>

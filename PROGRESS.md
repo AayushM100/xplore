@@ -21,13 +21,13 @@ Update checkboxes at the end of every phase after `npx tsc --noEmit` and `npm ru
 - [x] `npx tsc --noEmit` & `npm run build` pass
 
 ## Phase 2: Instant Search (`Cmd+K`) & Live Trending Terms
-- [ ] `src/hooks/useSearch.ts` wrapping Fuse.js
-- [ ] `src/components/CommandPalette.tsx` (`Cmd+K` / `Ctrl+K`, keyboard navigation)
-- [ ] `HomePage.tsx` search bar connected to `useSearch`
-- [ ] `src/hooks/useTrendingTerms.ts` (Hacker News API + 60-min cache + static fallback)
-- [ ] "Trending Now" strip rendered on `HomePage.tsx`
-- [ ] `npx tsc --noEmit` & `npm run build` pass
-- [ ] Add **Random Term** button in `Navbar.tsx` and **Term of the Day** card on `HomePage.tsx`
+- [x] `src/hooks/useSearch.ts` wrapping Fuse.js
+- [x] `src/components/CommandPalette.tsx` (`Cmd+K` / `Ctrl+K`, keyboard navigation)
+- [x] `HomePage.tsx` search bar connected to `useSearch`
+- [x] `src/hooks/useTrendingTerms.ts` (Hacker News API + 60-min cache + static fallback)
+- [x] "Trending Now" strip rendered on `HomePage.tsx`
+- [x] `npx tsc --noEmit` & `npm run build` pass
+- [x] Add **Random Term** button in `Navbar.tsx` and **Term of the Day** card on `HomePage.tsx`
 
 ## Phase 3: AI Agents & Models Hub (`/ai-hub`)
 - [ ] `src/types/aiHub.ts` matching `DATA_SCHEMA.md`

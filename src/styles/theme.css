@@ -528,35 +528,7 @@ kbd {
   font-size: var(--text-small);
 }
 
-/* ---- 404 ---- */
-
-.not-found-page > main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.not-found-note {
-  padding: 24px 32px;
-  transform: rotate(-2deg);
-  max-width: 100%;
-}
-
-.not-found-code {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-size: var(--text-hero);
-  line-height: 0.95;
-  margin: 0;
-}
-
-.not-found-actions {
-  margin-top: 32px;
-}
-
-/* ---- Stub page panels ---- */
+/* Centered fallback blocks (404 and term-not-found) */
 
 .stub-panel {
   padding: 32px;
@@ -573,11 +545,6 @@ kbd {
 }
 
 /* ---- Phase 1: glossary ---- */
-
-.filter-row input[type="search"] {
-  width: 100%;
-  max-width: 520px;
-}
 
 .category-pills {
   display: flex;
@@ -873,16 +840,10 @@ kbd {
   text-decoration: none;
 }
 
-/* ---- Term not found ---- */
+/* ---- Term not found & 404 notes ---- */
 
-.term-not-found > main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.term-not-found-note {
+.term-not-found-note,
+.not-found-note {
   padding: 24px 32px;
   transform: rotate(-2deg);
   max-width: 100%;
@@ -896,7 +857,351 @@ kbd {
   margin: 0 0 8px;
 }
 
-.term-not-found-actions {
+.not-found-code {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: var(--text-hero);
+  line-height: 0.95;
+  margin: 0;
+}
+
+/* ---- Phase 2: search, trending, term of the day ---- */
+
+.btn--pink {
+  background: var(--note-pink);
+  color: var(--note-ink);
+}
+
+.btn--pink:hover {
+  background: var(--note-pink);
+  color: var(--note-ink);
+}
+
+.btn-random-label {
+  display: inline;
+}
+
+@media (max-width: 480px) {
+  .btn-random-label {
+    display: none;
+  }
+}
+
+/* Hero search: one heavy-bordered slab; the input inside carries no border
+   of its own, so no second vertical rule splits the container. */
+
+.search-box {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 640px;
+  background: var(--slab);
+  border: var(--bw-heavy) solid var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.search-box input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 14px 16px;
+  font-size: 1.25rem;
+  max-width: none;
+}
+
+.search-box input[type="search"]:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: -4px;
+}
+
+.home-section {
+  margin-top: 64px;
+}
+
+@media (max-width: 480px) {
+  .home-section {
+    margin-top: 40px;
+  }
+}
+
+/* Trending strip: its own bordered blue-tinted slab, distinct from the
+   orange Term of the Day note and the yellow term grid. */
+
+.trending-box {
+  background: var(--note-blue);
+  color: var(--note-ink);
+  border: var(--bw-heavy) solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  max-width: 100%;
+}
+
+.trending-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.trending-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: var(--text-h3);
+  letter-spacing: -0.02em;
+}
+
+.trending-live-badge {
+  padding: 2px 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-small);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.trending-source {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 700px) {
+  .trending-header {
+    flex-wrap: nowrap;
+  }
+
+  .trending-source {
+    margin-left: auto;
+  }
+}
+
+.trending-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.trending-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--slab);
+  color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-ui);
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.trending-chip:hover {
+  background: var(--slab);
+  color: var(--ink);
+  text-decoration: none;
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-x) + 2px) calc(var(--shadow-y) + 2px) 0 var(--ink);
+}
+
+.trending-chip:active {
+  transform: translate(var(--shadow-x), var(--shadow-y));
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.trending-chip:focus-visible {
+  outline: 4px solid #000;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--accent);
+}
+
+.trending-chip-rank {
+  font-family: var(--font-code);
+  font-weight: 500;
+  font-size: var(--text-small);
+}
+
+.trending-chip-term {
+  font-weight: 900;
+  font-stretch: 125%;
+}
+
+.trending-note {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.term-of-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 28px 32px;
+  transform: rotate(-2deg);
+  max-width: 100%;
+}
+
+.term-of-day-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-small);
+}
+
+.term-of-day-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--note-ink);
+}
+
+.term-of-day-link:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.term-of-day .term-card-eli5 {
+  color: var(--note-ink);
+}
+
+.tape-strip {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--note-ink);
+}
+
+:root[data-theme="dark"] .tape-strip {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Command palette: the one surface allowed a heavier frame and big shadow. */
+
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 16px 0;
+}
+
+.palette-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.palette {
+  position: relative;
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  border: var(--bw-heavy) solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  background: var(--slab);
+}
+
+.palette input[type="search"] {
+  width: 100%;
+  box-shadow: none;
+}
+
+.palette-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.palette-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: none;
+  border-top: var(--bw) solid var(--ink);
+  box-shadow: none;
+  background: var(--slab);
+  color: var(--ink);
+  text-align: left;
+}
+
+.palette-row:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.palette-row--active {
+  background: var(--note-yellow);
+  color: var(--note-ink);
+}
+
+.palette-row-term {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+}
+
+.palette-row-full-form {
+  flex: 1;
+  color: inherit;
+  font-size: var(--text-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-row .category-chip {
+  border-color: var(--ink);
+  color: var(--ink);
+  margin-top: 0;
+}
+
+.palette-empty {
+  padding: 16px;
+  border-top: var(--bw) solid var(--ink);
+  color: var(--ink-soft);
+}
+
+.palette-footer {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: var(--bw) solid var(--ink);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+/* Centered fallback blocks (404 and term-not-found) */
+
+.not-found-content,
+.term-not-found-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.term-not-found-actions,
+.not-found-actions {
   margin-top: 32px;
 }
 
