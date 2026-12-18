@@ -4,9 +4,9 @@ Update checkboxes at the end of every phase after `npx tsc --noEmit` and `npm ru
 
 ## Phase 0: App Shell, Logo & Light/Dark Theme
 - [ ] `src/styles/theme.css` created with light & dark CSS variables from `DESIGN.md`
-- [ ] Google Fonts (`Newsreader` + `Inter`) & page title added to `index.html`
+- [ ] Google Fonts (`Archivo` + `Newsreader`) & page title added to `index.html`
 - [ ] `src/hooks/useTheme.ts` persisting `xplore:theme` in `localStorage`
-- [ ] `src/components/Logo.tsx` (monoline binoculars SVG + lowercase `xplore` wordmark)
+- [ ] `src/components/Logo.tsx`
 - [ ] `src/components/Navbar.tsx`, `ThemeToggle.tsx`, `Footer.tsx`
 - [ ] All stub pages wired in `src/App.tsx` via React Router
 - [ ] `npx tsc --noEmit` & `npm run build` pass
