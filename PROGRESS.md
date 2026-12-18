@@ -12,13 +12,13 @@ Update checkboxes at the end of every phase after `npx tsc --noEmit` and `npm ru
 - [x] `npx tsc --noEmit`, `npm run lint` & `npm run build` pass
 
 ## Phase 1: Core Knowledge Base & Curated Links
-- [ ] `src/types/term.ts` matching `DATA_SCHEMA.md`
-- [ ] `src/data/terms.ts` seeded with 35+ terms (including `RAM`, `GPU`, `CPU`, `LLM`, `RAG`, `MCP`, `API`, `HTTP`, `JSON`, `DNS`, `CORS`, `Docker`, `Git`)
-- [ ] External links curated across Wikipedia, MDN Web Docs, Stack Overflow, DevDocs.io, roadmap.sh, freeCodeCamp, and official docs
-- [ ] `TermCard.tsx`, `CategoryPills.tsx`, `ExternalLinkCard.tsx`
-- [ ] `HomePage.tsx` with hero, basic filter, category pills, and responsive grid
-- [ ] `TermDetailPage.tsx` with ELI5 box, technical definition, analogy, curated links, related terms, and not-found fallback
-- [ ] `npx tsc --noEmit` & `npm run build` pass
+- [x] `src/types/term.ts` matching `DATA_SCHEMA.md`
+- [x] `src/data/terms.ts` seeded with 44 terms (including `RAM`, `GPU`, `CPU`, `LLM`, `RAG`, `MCP`, `API`, `REST`, `HTTP`, `DNS`, `CORS`, `JSON`, `JWT`, `Docker`, `Git`, `CLI`, `SQL`, `HTML`, `CSS`, `DOM`)
+- [x] External links curated across Wikipedia, MDN Web Docs, Stack Overflow, DevDocs.io, roadmap.sh, freeCodeCamp, and official docs
+- [x] `TermCard.tsx`, `CategoryPills.tsx`, `ExternalLinkCard.tsx`
+- [x] `HomePage.tsx` with hero, basic filter, category pills, and responsive grid
+- [x] `TermDetailPage.tsx` with ELI5 box, technical definition, analogy, curated links, related terms, and not-found fallback
+- [x] `npx tsc --noEmit` & `npm run build` pass
 
 ## Phase 2: Instant Search (`Cmd+K`) & Live Trending Terms
 - [ ] `src/hooks/useSearch.ts` wrapping Fuse.js

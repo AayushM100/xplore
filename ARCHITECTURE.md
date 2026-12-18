@@ -15,6 +15,8 @@ xplore/
 │   │   ├── aiHub.ts             # AIItem, AIKind, AILicense
 │   │   ├── trivia.ts            # TriviaStory, TriviaTag
 │   │   └── lists.ts             # CuratedList
+│   ├── utils/
+│   │   └── stickyTone.ts        # getStickyTone(category) + getTilt(slug) note helpers
 │   ├── data/
 │   │   ├── terms.ts             # Core glossary terms (35+ seeded entries)
 │   │   ├── aiCatalog.ts         # AI models, autonomous/browser agents & workflows
