@@ -30,11 +30,11 @@ Update checkboxes at the end of every phase after `npx tsc --noEmit` and `npm ru
 - [x] Add **Random Term** button in `Navbar.tsx` and **Term of the Day** card on `HomePage.tsx`
 
 ## Phase 3: AI Agents & Models Hub (`/ai-hub`)
-- [ ] `src/types/aiHub.ts` matching `DATA_SCHEMA.md`
-- [ ] `src/data/aiCatalog.ts` seeded with models, agents, and workflow tools (including `n8n` and `Hermes Agent`)
-- [ ] `src/pages/AIHubPage.tsx` with type tabs, surface/license tag filters, and official links
-- [ ] Compact AI Hub banner on `HomePage.tsx`
-- [ ] `npx tsc --noEmit` & `npm run build` pass
+- [x] `src/types/aiHub.ts` matching `DATA_SCHEMA.md`
+- [x] `src/data/aiCatalog.ts` seeded with models, agents, and workflow tools (including `n8n` and `Hermes Agent`)
+- [x] `src/pages/AIHubPage.tsx` with type tabs, surface/license tag filters, and official links
+- [x] Compact AI Hub banner on `HomePage.tsx`
+- [x] `npx tsc --noEmit` & `npm run build` pass
 
 ## Phase 4: Flashcards & Interactive Micro-Widgets
 - [ ] `src/pages/FlashcardsPage.tsx` (3D flip, category filter, shuffle, mastery tracking)

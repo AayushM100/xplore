@@ -87,6 +87,19 @@ export function HomePage() {
       </section>
 
       <section className="container home-section">
+        <div className="hub-banner slab">
+          <div className="hub-banner-text">
+            <h2>AI hub</h2>
+            <p>
+              Models think. Agents act. Browse the directory of models, agents,
+              and workflow tools in plain English.
+            </p>
+          </div>
+          <Link to="/ai-hub" className="btn btn--primary">Explore the AI hub</Link>
+        </div>
+      </section>
+
+      <section className="container home-section">
         <h2>Terms</h2>
         <CategoryPills selected={category} onSelect={setCategory} />
 

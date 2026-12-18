@@ -1205,6 +1205,202 @@ kbd {
   margin-top: 32px;
 }
 
+/* ---- Phase 3: AI Hub ---- */
+
+/* Kind tabs: pressed position marks the selected tab. */
+
+.hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hub-tab,
+.filter-chip {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.hub-tabs .hub-tab--active {
+  background: var(--note-yellow);
+}
+
+.hub-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0 32px;
+}
+
+.hub-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-chip--active {
+  background: var(--note-yellow);
+}
+
+/* Hub grid: same 3/2/1 rhythm as the term grid. */
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+@media (max-width: 900px) {
+  .hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Hub card: sticky note colored by kind, ink text per DESIGN.md note rules. */
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+  max-width: 100%;
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.hub-card-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: var(--text-h3);
+  letter-spacing: -0.02em;
+  color: var(--note-ink);
+}
+
+.hub-card-license {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  background: var(--slab);
+  color: var(--note-ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-small);
+}
+
+.hub-card-creator {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-small);
+  color: var(--note-ink);
+}
+
+.hub-card-oneliner,
+.hub-card-eli5,
+.hub-card-bestfor {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--note-ink);
+}
+
+.hub-card-bestfor-label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.hub-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hub-card-tags .category-chip {
+  margin-top: 0;
+  border-color: var(--ink);
+}
+
+.hub-card-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hub-related-pill {
+  padding: 6px 12px;
+  background: var(--slab);
+  color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.hub-related-pill:hover {
+  background: var(--note-yellow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hub-related-pill:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hub-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Home AI Hub banner: quiet slab next to loud notes. */
+
+.hub-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  max-width: 100%;
+}
+
+.hub-banner-text h2 {
+  font-size: var(--text-h2);
+  margin-bottom: 8px;
+}
+
+.hub-banner-text p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 700px) {
+  .hub-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
